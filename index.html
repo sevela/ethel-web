@@ -43,7 +43,7 @@
       "@type": "SoftwareApplication",
       "name": "Ethel",
       "alternateName": "Embedded Thinking for Helios",
-      "description": "AI asistentka pro Helios Inuvio ERP. Odpovídá na dotazy, vysvětluje sestavy a pomáhá s orientací v datech – česky, během sekund.",
+      "description": "Ptejte se na data z Heliosu Inuvio vlastními slovy. Ethel vysvětlí sestavy, poradí s postupy a po potvrzení zapíše údaje. Vyzkoušejte ji 14 dní zdarma.",
       "url": "https://ethel.cz",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Windows",
@@ -54,22 +54,28 @@
           "name": "Standard",
           "price": "1490",
           "priceCurrency": "CZK",
-          "priceValidUntil": "2026-12-31",
-          "availability": "https://schema.org/InStock"
+          "priceValidUntil": "2027-12-31",
+          "availability": "https://schema.org/InStock",
+          "url": "https://ethel.cz/#cena"
         },
         {
           "@type": "Offer",
           "name": "Enterprise",
           "price": "4990",
           "priceCurrency": "CZK",
-          "priceValidUntil": "2026-12-31",
-          "availability": "https://schema.org/InStock"
+          "priceValidUntil": "2027-12-31",
+          "availability": "https://schema.org/InStock",
+          "url": "https://ethel.cz/#cena"
         }
       ],
       "creator": {
         "@type": "Person",
         "name": "Jakub Ševela",
         "url": "https://jakubsevela.cz"
+      },
+      "@id": "https://ethel.cz/#software",
+      "publisher": {
+        "@id": "https://ethel.cz/#organization"
       }
     },
     {
@@ -92,6 +98,27 @@
         "@type": "PostalAddress",
         "addressLocality": "Brno",
         "addressCountry": "CZ"
+      },
+      "@id": "https://ethel.cz/#organization",
+      "legalName": "Mgr. Jakub Ševela",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "75185628"
+      },
+      "telephone": "+420774267301",
+      "sameAs": [
+        "https://www.linkedin.com/company/ethel-cz"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ethel.cz/#website",
+      "name": "Ethel",
+      "url": "https://ethel.cz",
+      "inLanguage": "cs",
+      "publisher": {
+        "@id": "https://ethel.cz/#organization"
       }
     },
     {
@@ -99,7 +126,13 @@
       "name": "Ethel – AI asistentka pro Helios Inuvio",
       "description": "Ptejte se na data z Heliosu Inuvio vlastními slovy. Ethel vysvětlí sestavy, poradí s postupy a po potvrzení zapíše údaje. Vyzkoušejte ji 14 dní zdarma.",
       "url": "https://ethel.cz/",
-      "inLanguage": "cs"
+      "inLanguage": "cs",
+      "isPartOf": {
+        "@id": "https://ethel.cz/#website"
+      },
+      "about": {
+        "@id": "https://ethel.cz/#software"
+      }
     }
   ]
 }
