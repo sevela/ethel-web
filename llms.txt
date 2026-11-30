@@ -1,0 +1,22 @@
+# Ethel – AI asistentka pro Helios Inuvio
+
+> Ptejte se na data z Heliosu Inuvio vlastními slovy. Ethel vysvětlí sestavy, poradí s postupy a po potvrzení zapíše údaje. Vyzkoušejte ji 14 dní zdarma.
+
+## Stránky
+
+- [Co Ethel umí v Heliosu Inuvio | Ethel](https://ethel.cz/funkce/): Zjistěte, jak Ethel pracuje s daty Heliosu Inuvio, vysvětluje sestavy a pomáhá se zápisem údajů. Prohlédněte si funkce a připravené scénáře.
+- [Bezpečnost a ochrana dat v Heliosu | Ethel](https://ethel.cz/bezpecnost/): Zjistěte, jak Ethel pracuje s daty Heliosu, co posílá do cloudu a jak fungují přístupová práva, potvrzování zápisů a uchovávání záznamů.
+- [Ethel ke stažení pro Windows | Helios Inuvio a Easy](https://ethel.cz/download/): Stáhněte si Ethel pro Helios Inuvio a Helios Easy. Najdete tu požadavky, postup instalace, aktivaci i odkazy na návody pro uživatele a správce.
+- [Zásady zpracování osobních údajů | Ethel](https://ethel.cz/zasady-ochrany-osobnich-udaju/): Informace o zpracování osobních údajů při používání webu a služby Ethel, jejich uchovávání, příjemcích a vašich právech.
+
+## Nápověda
+
+- [První kroky s Ethel v Heliosu | Návod pro uživatele](https://ethel.cz/docs/prvni-kroky.md): Jak spustit Ethel v Heliosu, položit první otázku, zobrazit graf nebo uložit tabulku. Praktický návod k používání a práci se scénáři.
+- [Instalace a správa Ethel | Účty a oprávnění v Heliosu](https://ethel.cz/docs/pro-spravce.md): Návod pro správce Ethel: instalace do databáze Heliosu, SQL a Windows účty, přístupová práva, aktualizace a odinstalace.
+- [Časté otázky k Ethel | Používání, bezpečnost a cena](https://ethel.cz/docs/faq/): Odpovědi na časté otázky k Ethel pro Helios: používání, scénáře, ochrana dat, instalace, ceny a 14denní zkušební verze.
+- [Přehled změn a aktualizací Ethel | Historie vývoje](https://ethel.cz/docs/changelog/): Přehled nových funkcí, oprav a aktualizací Ethel pro Helios. Zjistěte, co se změnilo v jednotlivých vydáních.
+
+## Cena
+
+- Standard: 1490 Kč / měsíc
+- Enterprise: 4990 Kč / měsíc

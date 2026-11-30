@@ -17,6 +17,13 @@
   `docs/<slug>/index.html` přes `marked`. **Po každé změně `docs/*.md` nebo šablony spusť
   `npm run build:docs` a commitni i vygenerovaný `docs/<slug>/index.html`** — jinak se na
   ethel.cz nic nezmění (viz `README.md`).
+- `scripts/build-seo.js` — strojová vrstva webu, generovaná ze samotných stránek: JSON-LD
+  (`BreadcrumbList`, `FAQPage` z `<details>` na FAQ, `TechArticle` u návodů) mezi značkami
+  `seo:start`/`seo:end` v `<head>`, `lastmod` v `sitemap.xml` a `llms.txt` (titulky a meta popisy
+  stránek, ceny z JSON-LD úvodní stránky). Běží jako součást `npm run build:docs`. **Po změně
+  textu stránky, FAQ, titulku nebo ceny spusť `npm run build:docs` a commitni i vygenerované
+  soubory.** JSON-LD úvodní stránky (`SoftwareApplication`, `Organization`) je psané ručně;
+  `priceValidUntil` platí do 31. 12. 2027 a je potřeba ho včas posunout.
 - `scripts/generate-og.js` + `scripts/og-image.html` — generátor OG obrázku (zatím v předchozím
   vizuálu, řeší se zvlášť).
 - `scripts/quality/` — nástroje pro CI kvalitu (viz níže).

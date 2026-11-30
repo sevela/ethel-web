@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /brand/
 Disallow: /.github/
 
 Sitemap: https://ethel.cz/sitemap.xml

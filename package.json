@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build:docs": "node scripts/build-docs.js",
+    "build:docs": "node scripts/build-docs.js && node scripts/build-seo.js",
     "format": "prettier --write \"scripts/**/*.js\" \"*.json\"",
     "format:check": "prettier --check \"scripts/**/*.js\" \"*.json\"",
     "lint": "eslint \"scripts/**/*.js\"",
