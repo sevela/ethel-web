@@ -41,7 +41,7 @@ const PAGES = [
     kind: 'article',
     md: 'docs/pro-spravce.md',
   },
-  { path: 'docs/videonavody/', name: 'Videonávody', group: 'Nápověda' },
+  // docs/videonavody/ is hidden until the video's voice is right (ETH-418): add it back here and to sitemap.xml.
   { path: 'docs/faq/', name: 'Časté otázky', group: 'Nápověda', kind: 'faq' },
   { path: 'docs/changelog/', name: 'Co je nového', group: 'Nápověda' },
 ];
