@@ -13,6 +13,7 @@
 
 - [První kroky s Ethel v Heliosu | Návod pro uživatele](https://ethel.cz/docs/prvni-kroky.md): Jak spustit Ethel v Heliosu, položit první otázku, zobrazit graf nebo uložit tabulku. Praktický návod k používání a práci se scénáři.
 - [Instalace a správa Ethel | Účty a oprávnění v Heliosu](https://ethel.cz/docs/pro-spravce.md): Návod pro správce Ethel: instalace do databáze Heliosu, SQL a Windows účty, přístupová práva, aktualizace a odinstalace.
+- [Videonávody k Ethel | Krátké ukázky práce v Heliosu](https://ethel.cz/docs/videonavody/): Krátká videa, která ukazují práci s Ethel v Heliosu Inuvio: dotazy na data, grafy, rady z nápovědy a zápis přijaté faktury z PDF.
 - [Časté otázky k Ethel | Používání, bezpečnost a cena](https://ethel.cz/docs/faq/): Odpovědi na časté otázky k Ethel pro Helios: používání, scénáře, ochrana dat, instalace, ceny a 14denní zkušební verze.
 - [Přehled změn a aktualizací Ethel | Historie vývoje](https://ethel.cz/docs/changelog/): Přehled nových funkcí, oprav a aktualizací Ethel pro Helios. Zjistěte, co se změnilo v jednotlivých vydáních.
 
