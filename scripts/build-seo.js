@@ -41,6 +41,13 @@ const PAGES = [
     kind: 'article',
     md: 'docs/pro-spravce.md',
   },
+  {
+    path: 'docs/mcp/',
+    name: 'Ethel MCP',
+    group: 'Nápověda',
+    kind: 'article',
+    md: 'docs/mcp.md',
+  },
   { path: 'docs/videonavody/', name: 'Videonávody', group: 'Nápověda' },
   { path: 'docs/faq/', name: 'Časté otázky', group: 'Nápověda', kind: 'faq' },
   { path: 'docs/changelog/', name: 'Co je nového', group: 'Nápověda' },
