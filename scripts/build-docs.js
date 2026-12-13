@@ -37,6 +37,15 @@ const PAGES = [
     lead: 'Nastavení aplikace, přihlašovací účty a oprávnění k databázi Heliosu.',
     activeKey: 'PRO_SPRAVCE',
   },
+  {
+    slug: 'mcp',
+    src: 'mcp.md',
+    title: 'Ethel MCP | Připojení AI asistenta k Heliosu Inuvio',
+    description:
+      'Jak připojit Claude a další AI asistenty k datům z Heliosu Inuvio přes Ethel MCP: připojení, přehled nástrojů, bezpečnost a časté potíže.',
+    lead: 'Připojení AI asistenta k datům z Heliosu: nastavení klienta, přehled nástrojů a bezpečnost.',
+    activeKey: 'MCP',
+  },
 ];
 
 // Mapa pro prepis cross-linku mezi navody (relativni .md -> clean URL)
@@ -81,6 +90,7 @@ function fillTemplate(opts) {
   const activeMarkers = {
     PRVNI_KROKY: '',
     PRO_SPRAVCE: '',
+    MCP: '',
   };
   activeMarkers[activeKey] = ' aria-current="page"';
   return TEMPLATE.replaceAll('{{TITLE}}', title)
@@ -90,6 +100,7 @@ function fillTemplate(opts) {
     .replaceAll('{{CANONICAL}}', `${SITE}/docs/${slug}/`)
     .replaceAll('{{ACTIVE_PRVNI_KROKY}}', activeMarkers.PRVNI_KROKY)
     .replaceAll('{{ACTIVE_PRO_SPRAVCE}}', activeMarkers.PRO_SPRAVCE)
+    .replaceAll('{{ACTIVE_MCP}}', activeMarkers.MCP)
     .replaceAll('{{CONTENT}}', html);
 }
 
