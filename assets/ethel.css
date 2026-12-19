@@ -334,6 +334,109 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
 .calc-lines dt{min-width:0}
 .calc-lines dd{margin:0;white-space:nowrap;font-weight:600}
 .calc-result .button{align-self:stretch;text-align:center;margin-top:8px}
+
+/* Kapitoly (manuál, sekce 06): úvodní stránka jako sled kapitol ve čtyřech očíslovaných blocích.
+   .group nese plochu bloku, .group-head jeho číslo a název, .chapter jednu schopnost s textem a ukázkou.
+   Strany se střídají přes .chapter-flip, .chapter-wide skládá text nad ukázku, .chapter-dark je jediná tmavá kapitola. */
+.group{background:var(--surface)}
+.group-grey{background:var(--surface-alt)}
+.group-page{background:var(--page)}
+.group-head{padding-block:80px 0}
+.group-head .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;padding-bottom:26px;border-bottom:2px solid var(--text)}
+.group-num{font:600 clamp(56px,7vw,96px)/.85 var(--font-code);letter-spacing:-.05em;color:var(--accent-line)}
+.group-title{margin:0;font:650 clamp(30px,3.2vw,42px)/1.15 var(--font-body);letter-spacing:-.025em;color:var(--text)}
+.group-lead{margin:8px 0 0;max-width:640px;font-size:17px;line-height:1.6;color:var(--text-muted)}
+.chapter{padding-block:68px}
+.chapter+.chapter:not(.chapter-dark){padding-top:20px}
+.chapter-dark+.chapter{padding-top:68px!important}
+.chapter>.wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.chapter-flip>.wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.chapter-flip .chapter-copy{order:2}
+.chapter-wide>.wrap{grid-template-columns:1fr;gap:40px}
+.chapter-wide .chapter-copy{max-width:760px}
+.chapter-copy{min-width:0}
+.chapter-copy .eyebrow{margin-bottom:14px}
+.chapter-copy h2{font-size:clamp(26px,2.6vw,36px);line-height:1.18;letter-spacing:-.025em}
+.chapter-copy>p:not(.eyebrow):not(.chapter-price){margin:14px 0 0;font-size:17px;line-height:1.7;color:var(--text-muted)}
+.chapter-copy .actions{margin-top:26px}
+.chapter-copy a:not(.button):not(.more){color:var(--brand)}
+.chapter-price{display:inline-block;margin:20px 0 0;padding:6px 13px;border-radius:var(--radius-pill);background:var(--accent-tint);color:var(--accent);font-size:14px;font-weight:650}
+.chapter-dark{background:var(--ink);color:var(--ink-text);padding-block:76px}
+.chapter-dark h2{color:var(--ink-text)}
+.chapter-dark .eyebrow,.chapter-dark .more{color:var(--ink-link)}
+.chapter-dark .more{border-color:color-mix(in srgb,var(--ink-link) 45%,transparent)}
+.chapter-dark .more:hover{border-color:var(--ink-link);background:var(--ink-icon)}
+.chapter-dark .chapter-copy>p:not(.eyebrow):not(.chapter-price){color:var(--ink-muted)}
+.chapter-dark .chapter-price{background:var(--ink-icon);color:var(--accent-on-ink)}
+.chapter-demo{min-width:0}
+.reveal-ready .chapter-demo{opacity:0;transform:translateY(18px);transition:opacity .5s ease-out,transform .5s ease-out}
+.reveal-ready .chapter-demo.is-in{opacity:1;transform:none}
+
+/* Ukázky v kapitolách: stejné okno jako v hero (.hero-product), jen statické a bez pevné výšky. */
+.demo-window .chat{padding:16px 14px}
+.demo-window .chat-log{height:auto}
+.demo-window .chat-log .demo-answer{margin-right:24px}
+.demo-window .window-title{font-size:13px;font-weight:600;color:var(--text-muted)}
+.demo-caption{margin:12px 0 0;font-size:12px;color:var(--text-muted)}
+.chapter-dark .demo-caption{color:var(--ink-muted)}
+.demo-stack .demo-window{position:relative;margin:-34px 0 0 40px}
+.demo-grid{margin-right:40px;border:1px solid var(--win-border);border-radius:var(--radius-card);background:var(--surface);overflow:hidden;font-size:13px;color:var(--text)}
+.demo-grid-bar{padding:8px 12px;background:var(--win-chrome);border-bottom:1px solid var(--win-border);font-size:12px;font-weight:600;color:var(--text-muted)}
+.demo-grid table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.demo-grid th{padding:6px 12px;text-align:left;font-size:11px;font-weight:650;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--win-border)}
+.demo-grid td{padding:7px 12px;border-bottom:1px solid var(--win-border)}
+.demo-grid tr:last-child td{padding-bottom:40px;border-bottom:0}
+.demo-grid .num{text-align:right}
+.demo-grid .is-selected td{background:var(--brand-tint);font-weight:600}
+.demo-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.demo-tools span{padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-control);font-size:12px;font-weight:600;color:var(--text-muted);background:var(--surface)}
+.demo-tools .is-on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand)}
+.demo-explain{margin-top:12px;padding:12px 14px;border:1.5px dashed color-mix(in srgb,var(--brand) 45%,transparent);border-radius:10px;background:var(--surface)}
+.demo-explain strong{display:block;margin-bottom:6px;font-size:13px}
+.demo-explain ol{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--text-muted)}
+.demo-attach{display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;padding:3px 9px;border-radius:6px;background:var(--surface);font-size:12px;font-weight:600;color:var(--text-muted)}
+.demo-source{margin:10px 0 0!important;font-size:12px;color:var(--brand)}
+.demo-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.demo-tile{min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.demo-tile>small{display:block;font-size:12px;color:var(--text-muted)}
+.demo-tile>b{display:block;margin-top:4px;font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.demo-tile>em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.demo-tile-wide{grid-column:1/-1}
+.demo-tile .bar-chart{height:96px}
+.demo-schedule{display:flex;align-items:center;gap:10px;margin:0 16px 16px;padding:10px 14px;border-radius:10px;background:var(--brand-tint);font-size:13px}
+.demo-schedule::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.demo-doc{display:grid;grid-template-columns:minmax(0,.85fr) auto minmax(0,1.15fr);gap:28px;align-items:center}
+.demo-doc-flip{grid-template-columns:minmax(0,1.15fr) auto minmax(0,.85fr)}
+.demo-arrow{font:600 34px/1 var(--font-body);color:var(--accent-line)}
+.demo-paper{padding:24px 26px;border-radius:6px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-window);transform:rotate(-1.2deg);font-size:12px;line-height:1.6}
+.demo-paper-flip{transform:rotate(1.2deg)}
+.demo-paper h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 14px;font:700 15px/1.3 var(--font-body);color:var(--text)}
+.demo-paper h3 span{font-weight:400;color:var(--text-muted)}
+.demo-paper p{margin:0 0 12px;color:var(--text-muted)}
+.demo-paper p strong{display:block;color:var(--text)}
+.demo-paper table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.demo-paper td{padding:5px 0;border-top:1px solid var(--border)}
+.demo-paper td:last-child{text-align:right}
+.demo-paper tfoot td{font-weight:700;border-top:2px solid var(--text)}
+.demo-doc .check-card h3{margin:0 0 6px;font:650 15px/1.3 var(--font-body);color:var(--text)}
+.demo-doc .hero-product{color:var(--text)}
+
+/* Schéma dat (manuál, sekce 06): co zůstává na serveru zákazníka a co odchází do cloudu. */
+.zones{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch}
+.zone{padding:26px 28px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
+.zone-own{border-color:color-mix(in srgb,var(--brand) 45%,transparent);background:var(--brand-tint)}
+.zone h3{font:650 19px/1.35 var(--font-body);letter-spacing:-.01em}
+.zone .tag{margin-bottom:10px;background:var(--surface)}
+.zone ul{margin:12px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.6}
+.zone li{padding:5px 0 5px 20px;position:relative}
+.zone li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.zone-flow{display:flex;flex-direction:column;justify-content:center;gap:6px;max-width:170px;text-align:center;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.zone-flow b{font:600 30px/1 var(--font-body);color:var(--accent-line)}
+.zone-flow strong{color:var(--text)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
+.facts>div{padding-top:16px;border-top:2px solid var(--text)}
+.facts h3{font:650 17px/1.35 var(--font-body)}
+.facts p{margin:8px 0 0;font-size:15px;line-height:1.65;color:var(--text-muted)}
 .ticks{list-style:none;margin:8px 0 12px;padding:14px 0 0;border-top:1px solid var(--border);font-size:15px}
 .ticks li{position:relative;padding:4px 0 4px 22px}
 .ticks li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700;transition:color .15s}
@@ -444,6 +547,15 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
  .hero .actions{align-items:flex-start;flex-direction:column;gap:10px}
 }
 @media(max-width:850px){
+ .group-head{padding-top:56px}.group-head .wrap{gap:16px}
+ .chapter,.chapter-dark{padding-block:48px}
+ .chapter>.wrap,.chapter-flip>.wrap{grid-template-columns:1fr;gap:32px}
+ .chapter-flip .chapter-copy{order:0}
+ .demo-doc{grid-template-columns:1fr;gap:18px}.demo-arrow{justify-self:center;transform:rotate(90deg)}
+ .zones{grid-template-columns:1fr}.zone-flow{max-width:none;flex-direction:row;align-items:center;justify-content:center;gap:12px}.zone-flow b{transform:rotate(90deg)}
+ .facts{grid-template-columns:1fr;gap:20px}
+ .demo-tile>b{font-size:19px}
+ .demo-stack .demo-window{margin:-28px 0 0 16px}.demo-grid{margin-right:16px}
  .calc{grid-template-columns:1fr}.calc-result{position:static}.calc-options,.calc-result{padding:24px}
  .hero{grid-template-columns:1fr;gap:36px;padding-block:48px 56px}
  .hero-copy{padding-bottom:0;max-width:650px}
@@ -509,6 +621,7 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
  .data-table td:nth-child(3)::before{content:"Proč: ";font-weight:600;color:var(--text)}
 }
 @media(prefers-reduced-motion:reduce){
+ .reveal-ready .chapter-demo{opacity:1;transform:none;transition:none}
  html{scroll-behavior:auto}
  .button,.button:hover{transition:none;transform:none}
 }
