@@ -1,7 +1,7 @@
 /* ethel.cz preview: chapter demos play once when they scroll into view. Elements marked data-step
    appear in numeric order (data-wait = pause before the step in ms). A step with data-class gets
    that class instead of fading in, a step with data-swap also flips the table to the chart.
-   .demo-switch buttons swap [data-panel] variants of one demo and replay the chosen one.
+   .demo-tabs and .demo-dots buttons switch [data-panel] slides of one demo and replay the chosen one.
    Without motion (no IntersectionObserver, or reduced motion) every demo shows its final state. */
 (() => {
   const demos = [...document.querySelectorAll('.chapter-demo')];
@@ -14,7 +14,7 @@
   const allSteps = (scope) => [...scope.querySelectorAll('[data-step]')];
   const visibleSteps = (scope) =>
     allSteps(scope)
-      .filter((step) => !step.closest('[hidden]'))
+      .filter((step) => !step.closest('.is-off'))
       .sort((a, b) => a.dataset.step - b.dataset.step);
   const swapOf = (step) => step.closest('.demo-answer').querySelector('.demo-swap');
 
@@ -47,15 +47,22 @@
     );
   };
 
-  document.querySelectorAll('.demo-switch button').forEach((button) => {
+  const BUTTONS = '.demo-tabs button, .demo-dots button';
+  document.querySelectorAll(BUTTONS).forEach((button) => {
     button.addEventListener('click', () => {
       const demo = button.closest('.chapter-demo');
+      const name = button.dataset.show;
       demo
-        .querySelectorAll('.demo-switch button')
-        .forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        .querySelectorAll(BUTTONS)
+        .forEach((other) =>
+          other.setAttribute('aria-pressed', String(other.dataset.show === name))
+        );
       demo.querySelectorAll('[data-panel]').forEach((panel) => {
-        panel.hidden = panel.dataset.panel !== button.dataset.show;
-        if (panel.hidden || !motion) return;
+        const off = panel.dataset.panel !== name;
+        if (!off && !panel.classList.contains('is-off')) return;
+        panel.classList.toggle('is-off', off);
+        panel.setAttribute('aria-hidden', String(off));
+        if (off || !motion) return;
         allSteps(panel).forEach(rewind);
         play(panel);
       });
