@@ -314,6 +314,26 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
 .addon strong{font-size:15px}
 .addon-price{margin-left:4px;font-size:14px;font-weight:650;color:var(--brand);white-space:nowrap}
 .addon small{display:block;margin-top:4px;font-size:13px;line-height:1.55;color:var(--text-muted)}
+.addon[hidden]{display:none}
+.addon:has(input:disabled){cursor:default}
+
+/* Kalkulačka ceny (manuál, sekce 06): vlevo volby, vpravo karta se sestavou a cenou. Volby jsou přepínač
+   .price-toggle, pole z forms.css a doplňky .addon; karta s cenou je .card-plan-featured a při rolování drží nahoře. */
+.calc{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.calc-options{padding:30px;gap:0}
+.calc-plan{align-self:flex-start;margin-bottom:24px}
+.calc-counts .form-note{margin-top:7px}
+.calc-group{margin:10px 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.calc-group[hidden]{display:none}
+.calc-options .addon:last-child{margin-bottom:0}
+.calc-result{position:sticky;top:calc(var(--nav-height) + 20px);padding:30px}
+.calc-cap{padding:12px 14px;border-radius:10px;background:var(--surface);font-size:14px;line-height:1.55;color:var(--text)}
+.card .calc-cap{color:var(--text)}
+.calc-lines{margin:8px 0 4px;padding:14px 0 0;border-top:1px solid var(--border);font-size:15px}
+.calc-lines div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.calc-lines dt{min-width:0}
+.calc-lines dd{margin:0;white-space:nowrap;font-weight:600}
+.calc-result .button{align-self:stretch;text-align:center;margin-top:8px}
 .ticks{list-style:none;margin:8px 0 12px;padding:14px 0 0;border-top:1px solid var(--border);font-size:15px}
 .ticks li{position:relative;padding:4px 0 4px 22px}
 .ticks li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700;transition:color .15s}
@@ -424,6 +444,7 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
  .hero .actions{align-items:flex-start;flex-direction:column;gap:10px}
 }
 @media(max-width:850px){
+ .calc{grid-template-columns:1fr}.calc-result{position:static}.calc-options,.calc-result{padding:24px}
  .hero{grid-template-columns:1fr;gap:36px;padding-block:48px 56px}
  .hero-copy{padding-bottom:0;max-width:650px}
  .hero .lead{max-width:530px}
