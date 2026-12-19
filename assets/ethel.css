@@ -346,18 +346,15 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
 .group-title{margin:0;font:650 clamp(30px,3.2vw,42px)/1.15 var(--font-body);letter-spacing:-.025em;color:var(--text)}
 .group-lead{margin:8px 0 0;max-width:640px;font-size:17px;line-height:1.6;color:var(--text-muted)}
 .chapter{padding-block:68px}
-.chapter+.chapter:not(.chapter-dark){padding-top:20px}
-.chapter-dark+.chapter{padding-top:68px!important}
+.chapter-grey{background:var(--surface-alt)}
 .chapter>.wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
 .chapter-flip>.wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 .chapter-flip .chapter-copy{order:2}
 .chapter-wide>.wrap{grid-template-columns:1fr;gap:40px}
 .chapter-wide .chapter-copy{max-width:760px}
 .chapter-copy{min-width:0}
-.chapter-num{display:block;margin-bottom:14px;font:600 48px/1 var(--font-code);letter-spacing:-.05em;color:var(--accent-line)}
 .chapter-copy .eyebrow{margin-bottom:14px}
 .chapter-copy .ticks{margin:18px 0 0;font-size:16px;line-height:1.6;color:var(--text-muted)}
-.chapter-more{margin-top:0;padding-bottom:68px}
 .chapter-copy h2{font-size:clamp(26px,2.6vw,36px);line-height:1.18;letter-spacing:-.025em}
 .chapter-copy>p:not(.eyebrow):not(.chapter-tag){margin:14px 0 0;font-size:17px;line-height:1.7;color:var(--text-muted)}
 .chapter-copy .actions{margin-top:26px}
@@ -565,7 +562,7 @@ nav a:hover,nav a[aria-current=page]{color:var(--brand)}
  .hero .actions{align-items:flex-start;flex-direction:column;gap:10px}
 }
 @media(max-width:850px){
- .group-head{padding-top:56px}.chapter-num{font-size:38px}.chapter-more{padding-bottom:48px}
+ .group-head{padding-top:56px}
  .chapter,.chapter-dark{padding-block:48px}
  .chapter>.wrap,.chapter-flip>.wrap{grid-template-columns:1fr;gap:32px}
  .chapter-flip .chapter-copy{order:0}
