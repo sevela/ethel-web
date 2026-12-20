@@ -52,6 +52,9 @@
     button.addEventListener('click', () => {
       const demo = button.closest('.chapter-demo');
       const name = button.dataset.show;
+      if (button.closest('.demo-tabs').scrollWidth > button.closest('.demo-tabs').clientWidth) {
+        button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
       demo
         .querySelectorAll(BUTTONS)
         .forEach((other) =>
