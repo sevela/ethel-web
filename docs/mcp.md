@@ -2,15 +2,15 @@
 
 ## Přehled
 
-MCP (Model Context Protocol) je otevřený standard, kterým se AI asistenti připojují k firemním systémům. Ethel MCP je vzdálený MCP server nad vaším Heliosem Inuvio. Funguje s Claudem i s dalšími klienty, které standard podporují.
+MCP (Model Context Protocol) je otevřený standard, kterým se AI asistenti připojují k firemním systémům. Ethel MCP je vzdálený MCP server nad vaším Heliosem Inuvio. Funguje s Claudem, s ChatGPT i s dalšími klienty, které standard podporují.
 
 | | |
 |---|---|
 | Adresa serveru | `https://vase-adresa/mcp` |
 | Přenos | Streamable HTTP |
-| Ověření | přístupový klíč v hlavičce `Authorization: Bearer` |
+| Ověření | přihlášení přes OAuth (každý uživatel svým účtem), nebo přístupový klíč v hlavičce `Authorization: Bearer` |
 
-Adresu a klíč od nás dostanete při nasazení. Server běží u vás a nemá vlastní přístup do databáze. S Heliosem komunikuje přes [Feedco API](https://docs.feedco.cz/api/), které je součástí nasazení:
+Adresu a účty, případně klíč, od nás dostanete při nasazení. Server běží u vás a nemá vlastní přístup do databáze. S Heliosem komunikuje přes [Feedco API](https://docs.feedco.cz/api/), které je součástí nasazení:
 
 ```
 AI asistent  ──HTTPS──▶  Ethel MCP  ──▶  Feedco API  ──▶  Helios Inuvio
@@ -22,14 +22,29 @@ Každý dotaz asistenta je jedno volání API, takže pro něj platí stejná pr
 
 V ukázkách nahraďte `https://vase-adresa/mcp` svou adresou a `VAS_KLIC` svým klíčem.
 
+ChatGPT a Claude se připojují přihlášením: konektor přidáte bez klíče a při prvním použití se otevře přihlašovací stránka Ethel MCP, kde zadáte své jméno a heslo. Claude Code, Cursor, VS Code a ostatní klienti používají klíč v hlavičce. ChatGPT i Claude se připojují z internetu, adresa serveru proto musí být veřejně dostupná přes HTTPS.
+
+### ChatGPT
+
+Vlastní MCP server jde připojit v tarifech, které vlastní konektory dovolují, například v ChatGPT Business.
+
+1. Otevřete <https://chatgpt.com/plugins> a zvolte tlačítko plus a **Add custom MCP server**.
+2. Vyplňte název, v části **Connection** zadejte do **Server URL** adresu serveru.
+3. Jako ověření zvolte **OAuth**, potvrďte **I understand and want to continue** a **Create as a plugin**.
+4. Na přihlašovací stránce Ethel MCP zadejte své jméno a heslo.
+
+Pro celý pracovní prostor přidává konektor správce v **Admin console** přes **Plugins**, **Add** a **Create MCP plugin**. Každý uživatel se pak přihlásí sám. Nástroje, které v Heliosu něco ukládají, si ChatGPT před spuštěním nechá potvrdit.
+
 ### Claude
 
 1. Otevřete **Nastavení** a v něm **Konektory**.
-2. Zvolte **Přidat vlastní konektor** a jako adresu zadejte adresu serveru.
-3. Do hlaviček požadavku přidejte `authorization` s hodnotou `Bearer VAS_KLIC`. Slovo `Bearer` je součást hodnoty.
+2. Zvolte **Přidat vlastní konektor** a jako adresu zadejte adresu serveru. Hlavičky ani OAuth Client ID nevyplňujte.
+3. Zvolte **Připojit** a na přihlašovací stránce Ethel MCP zadejte své jméno a heslo.
 4. Konektor zapněte v konverzaci.
 
-V týmovém nebo firemním tarifu přidává konektor správce a ostatní si ho jen zapnou. Claude se připojuje z internetu, adresa serveru proto musí být veřejně dostupná přes HTTPS.
+V týmovém nebo firemním tarifu přidává konektor správce a ostatní se jen přihlásí svým účtem.
+
+Když vám místo účtu nastavíme klíč, přidejte ve 2. kroku do hlaviček požadavku `authorization` s hodnotou `Bearer VAS_KLIC`. Slovo `Bearer` je součást hodnoty.
 
 ### Claude Code
 
@@ -80,22 +95,34 @@ Soubor `.vscode/mcp.json`:
 
 Připojí se každý klient MCP, který umí vzdálený server přes Streamable HTTP a vlastní hlavičku požadavku. Většina z nich čte konfiguraci ve stejném tvaru jako Cursor.
 
-Klient, který vlastní hlavičky neumí, se zatím nepřipojí. Přihlášení přes OAuth server nenabízí.
+Klient, který vlastní hlavičky neumí, se může připojit přihlášením přes OAuth, pokud se po přihlášení vrací na `localhost`. Jiné návratové adresy server zatím nepovoluje; napište nám, který klient potřebujete.
 
 ## Ověření přístupu
 
-Server přijme požadavek jen s platným klíčem. Klíč jde poslat v jedné ze dvou hlaviček:
+Server přijme požadavek jen od přihlášeného uživatele nebo s platným klíčem.
+
+### Přihlášení uživatele
+
+Každý uživatel má vlastní účet se jménem a heslem. Účty zakládá správce serveru, při nasazení my. U každého účtu je nastavené, které nástroje uživatel smí používat; práva z Heliosu se nepřebírají. Změna nástrojů platí hned, uživatel se nemusí znovu přihlašovat.
+
+Přihlašovací stránka ukáže, která aplikace o přístup žádá. Po přihlášení zůstane uživatel připojený 30 dní od posledního použití. Změna hesla nebo zablokování účtu ho odhlásí ze všech aplikací. Po pěti chybných heslech za pět minut se účet na pět minut zablokuje.
+
+Server se po přihlášení vrací jen do ChatGPT, do Clauda a na `localhost`. Jiná aplikace přes přihlašovací stránku přístup nezíská.
+
+### Klíč
+
+Klíč jde poslat v jedné ze dvou hlaviček:
 
 ```
 Authorization: Bearer VAS_KLIC
 X-Api-Key: VAS_KLIC
 ```
 
-Klíč je jeden pro celý konektor a sdílí ho všichni jeho uživatelé. Zacházejte s ním jako s heslem. Když se dostane mimo firmu, napište nám a vyměníme ho.
+Klíč je jeden pro celý konektor a sdílí ho všichni jeho uživatelé, server je podle něj nerozliší a nabízí jim všechny nástroje nasazení. Zacházejte s ním jako s heslem. Když se dostane mimo firmu, napište nám a vyměníme ho. Pokud všichni vaši uživatelé používají ChatGPT nebo Claude, můžeme klíč vypnout úplně.
 
 ## Nástroje
 
-Nástroj je jedna věc, kterou asistent umí v Heliosu udělat. Seznam s popisy a parametry si klient načte ze serveru sám při připojení. Které nástroje máte k dispozici, záleží na nasazení.
+Nástroj je jedna věc, kterou asistent umí v Heliosu udělat. Seznam s popisy a parametry si klient načte ze serveru sám při připojení. Které nástroje máte k dispozici, záleží na nasazení a na nastavení vašeho účtu. Nástroje jde uživatelům přidělovat jednotlivě nebo po oblastech níže.
 
 ### Objednávky
 
@@ -167,15 +194,21 @@ Jak úprava vypadá na papíře, ukáže až náhled tisku v Heliosu. Novou kopi
 
 - **Co odchází k poskytovateli AI.** Vaše otázka a data, která si asistent pro odpověď vyžádal, například nalezené objednávky nebo detail faktury. Nic dalšího server sám neposílá.
 - **Tiskové formuláře.** Odchází přehled prvků: statické texty (mohou obsahovat název a údaje firmy) a názvy datových polí. Obrázky a data dokladů ne.
-- **Vypnutí nástrojů.** Jednotlivé nástroje jde při nasazení vypnout. Když nechcete, aby se asistent dostal například k fakturám, v nabídce je mít nebude.
-- **Logování.** Volání jsou vidět v logu API pod samostatným účtem konektoru.
+- **Vypnutí nástrojů.** Jednotlivé nástroje jde vypnout pro celé nasazení nebo jen pro některé uživatele. Obchodník tak může mít objednávky a produkty a účetní faktury; nástroj, který uživatel nemá, asistent v nabídce nevidí a nemůže ho zavolat.
+- **Logování.** Každé volání nástroje je v logu serveru s přihlašovacím jménem uživatele (při připojení klíčem jako společný klíč) a dohledatelné v logu API.
 - **Jen z povolených adres.** Server odpovídá jen na veřejném jménu, které je pro něj nastavené, a jen přes HTTPS.
 
 ## Časté potíže
 
 ### Klient hlásí chybu 401
 
-Klíč chybí nebo nesedí. Zkontrolujte, že hodnota hlavičky začíná slovem `Bearer` a mezerou a že za klíčem není mezera ani konec řádku.
+U připojení klíčem klíč chybí nebo nesedí. Zkontrolujte, že hodnota hlavičky začíná slovem `Bearer` a mezerou a že za klíčem není mezera ani konec řádku.
+
+U přihlášení vypršelo nebo bylo zrušené, třeba po změně hesla nebo zablokování účtu. Odpojte konektor a připojte ho znovu.
+
+### Přihlašovací stránka hlásí příliš mnoho neúspěšných pokusů
+
+Po pěti chybných heslech se účet na pět minut zablokuje. Počkejte a zkuste to znovu. Když heslo neznáte, napište správci serveru.
 
 ### Klient hlásí chybu 421
 
@@ -183,7 +216,7 @@ Server dostal požadavek na jiné jméno, než jaké má povolené. Použijte p�
 
 ### Konektor je připojený, ale některý nástroj chybí
 
-Nástroj je pro vaše nasazení vypnutý, nebo ho váš Helios zatím nepodporuje. Ozvěte se nám a domluvíme doplnění.
+Nástroj není nastavený pro váš účet, je vypnutý pro celé nasazení, nebo ho váš Helios zatím nepodporuje. Ozvěte se nám a domluvíme doplnění.
 
 ### Asistent nenašel záznam, který v Heliosu je
 
@@ -194,4 +227,5 @@ Hledání potřebuje aspoň dva znaky a hledá jen v polích vyjmenovaných u n�
 - Dlouhé texty, například HTML popisy produktů, se zkracují na 2 000 znaků.
 - Seznamy se vracejí po stránkách nejvýše po 50 záznamech. Celkový počet server nevrací.
 - U formulářů nejde přidat nové datové pole ani obrázek a nejdou měnit skripty, skupiny, tabulky a čárové kódy.
-- Klíč je společný pro celý konektor, server nerozlišuje jednotlivé uživatele.
+- Přihlášení jde jen účtem Ethel MCP. Přihlášení firemním účtem Microsoft (Entra ID) nebo Google server zatím neumí.
+- Při připojení klíčem server nerozlišuje jednotlivé uživatele.
