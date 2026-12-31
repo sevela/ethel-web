@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /.github/
 Disallow: /nahled/
+Disallow: /nahled-2/
 
 Sitemap: https://ethel.cz/sitemap.xml

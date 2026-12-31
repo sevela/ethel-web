@@ -6,6 +6,12 @@
 (() => {
   const demos = [...document.querySelectorAll('.chapter-demo')];
   if (!demos.length) return;
+  // Bar heights come from data-v, pages carry no inline styles.
+  demos.forEach((demo) =>
+    demo
+      .querySelectorAll('[data-v]')
+      .forEach((bar) => bar.style.setProperty('--v', bar.dataset.v + '%'))
+  );
   const motion =
     'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -323,6 +329,29 @@ ORDER BY Trzby DESC`,
           ['Položky', '3 řádky spárované s&nbsp;kartami zboží', 'spárováno', true],
         ]),
       done: 'Zapsáno. Objednávku OBJ-4471 od Delta servis najdete v&nbsp;Heliosu.',
+    },
+    aktivita: {
+      status: 'Připravuji zápis',
+      html:
+        '<p>Tohle zapíšu k&nbsp;organizaci Alfa trade. Zkontrolujte to, zapíšu až po potvrzení.</p>' +
+        confirmable([
+          ['Organizace', 'Alfa trade s.r.o.', 'z&nbsp;otázky'],
+          ['Typ aktivity', 'Telefonát', 'z&nbsp;otázky'],
+          ['Předmět', 'Faktury po splatnosti', 'z&nbsp;otázky'],
+          ['Datum', 'dnes', 'doplněno', true],
+        ]),
+      done: 'Zapsáno. Telefonát najdete v&nbsp;aktivitách organizace Alfa trade.',
+    },
+    stav: {
+      status: 'Hledám objednávku',
+      html:
+        '<p>Objednávku jsem našla. Zkontrolujte změnu, zapíšu až po potvrzení.</p>' +
+        confirmable([
+          ['Objednávka', 'OBJ-4471, Delta servis s.r.o.', 'Helios', true],
+          ['Stav teď', 'Přijato', 'Helios', true],
+          ['Nový stav', 'Potvrzeno', 'z&nbsp;otázky'],
+        ]),
+      done: 'Zapsáno. Objednávka OBJ-4471 je ve stavu Potvrzeno.',
     },
     nastenka: {
       status: 'Načítám nástěnku',
